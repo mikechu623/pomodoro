@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 模式切换 -->
+    <div class="modes">
+      <button class="mode-btn active" data-mode="focus">专注</button>
+      <button class="mode-btn" data-mode="short">短休息</button>
+      <button class="mode-btn" data-mode="long">长休息</button>
+    </div>
+
+    <!-- 计时圆环 -->
+    <div class="timer-wrap">
+      <svg class="ring" viewBox="0 0 240 240">
+        <circle class="ring-bg" cx="120" cy="120" r="110" />
+        <circle class="ring-fg" cx="120" cy="120" r="110" />
+      </svg>
+      <div class="time-display">
+        <div class="time" id="time">25:00</div>
+        <div class="round-label" id="roundLabel">第 1 个番茄</div>
+      </div>
+    </div>
+
+    <!-- 当前任务 -->
+    <div class="current-task" id="currentTask">未选择任务</div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="btn-primary" id="startBtn">开始</button>
+      <button class="btn-secondary" id="resetBtn">重置</button>
+      <button class="btn-secondary" id="skipBtn">跳过</button>
+    </div>
+
+    <!-- 标签页 -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tasks">任务</button>
+      <button class="tab-btn" data-tab="stats">统计</button>
+      <button class="tab-btn" data-tab="settings">设置</button>
+    </div>
+
+    <!-- 任务面板 -->
+    <div class="panel active" id="tasks-panel">
+      <div class="add-task">
+        <input type="text" id="taskInput" placeholder="添加任务，回车确认" maxlength="60" />
+        <button id="addTaskBtn">+</button>
+      </div>
+      <ul class="task-list" id="taskList"></ul>
+    </div>
+
+    <!-- 统计面板 -->
+    <div class="panel" id="stats-panel">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-num" id="todayCount">0</div>
+          <div class="stat-label">今日番茄</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="todayMinutes">0</div>
+          <div class="stat-label">今日专注(分)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="totalCount">0</div>
+          <div class="stat-label">累计番茄</div>
+        </div>
+      </div>
+      <div class="weekly">
+        <div class="weekly-title">最近 7 天</div>
+        <div class="bars" id="weeklyBars"></div>
+      </div>
+      <button class="btn-secondary full" id="clearStatsBtn">清空统计</button>
+    </div>
+
+    <!-- 设置面板 -->
+    <div class="panel" id="settings-panel">
+      <div class="setting-row">
+        <label>专注时长(分)</label>
+        <input type="number" id="focusMin" min="1" max="120" value="25" />
+      </div>
+      <div class="setting-row">
+        <label>短休息(分)</label>
+        <input type="number" id="shortMin" min="1" max="60" value="5" />
+      </div>
+      <div class="setting-row">
+        <label>长休息(分)</label>
+        <input type="number" id="longMin" min="1" max="60" value="15" />
+      </div>
+      <div class="setting-row">
+        <label>长休息间隔(个)</label>
+        <input type="number" id="longInterval" min="2" max="10" value="4" />
+      </div>
+      <div class="setting-row switch-row">
+        <label>自动开始下一阶段</label>
+        <input type="checkbox" id="autoStart" />
+      </div>
+      <div class="setting-row switch-row">
+        <label>提示音</label>
+        <input type="checkbox" id="soundOn" checked />
+      </div>
+      <div class="setting-row switch-row">
+        <label>桌面通知</label>
+        <input type="checkbox" id="notifyOn" checked />
+      </div>
+      <div class="setting-row">
+        <label>音量</label>
+        <input type="range" id="volume" min="0" max="100" value="70" />
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

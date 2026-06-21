@@ -1,0 +1,17 @@
+# 依赖（体积大，不入库，clone 后用 npm install 还原）
+node_modules/
+
+# 构建产物
+dist/
+out/
+*.exe
+
+# 日志与缓存
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
